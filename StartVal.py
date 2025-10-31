@@ -1,11 +1,10 @@
-# Version 0.1
+# Version 0.2
 # AUTHOR: Jagjamin
 
 import qbittorrentapi
 import time
-import os
 import datetime
-import tabulate
+
 
 
 defaults = str.lower(input("Use default settings? Y/N\n"))
@@ -46,11 +45,14 @@ qbt_client = qbittorrentapi.Client(**conn_info)
 
 
 while True:
-
+    updated=0
 
 
     for torrent in qbt_client.torrents_info():
         if torrent.state == "pausedUP" and torrent.num_seeds < 10:
             torrent.setForceStart(torrent.hash, value=True)
-
+            updated+=1
+    print(f"Torrents started {updated}")
+    print(f"Last updated at {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print("Waiting one hour")
     time.sleep(3600)
